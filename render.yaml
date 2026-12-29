@@ -1,0 +1,25 @@
+# Blueprint для деплоя на Render (https://render.com):
+# New + Blueprint -> выберите репозиторий — Render подхватит этот файл.
+# Базу данных рекомендуется создать отдельно на Neon (free tier, постоянная),
+# а сюда передать её DATABASE_URL в переменных окружения.
+services:
+  - type: web
+    name: remtekh
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_PIN
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
